@@ -1,51 +1,93 @@
-# .
+# Vue Stock Dashboard Manager 📈
 
-This template should help get you started developing with Vue 3 in Vite.
+A modern, real-time stock tracking dashboard built with a **Vue 3** frontend and **FastAPI** backend. This application monitors the top 10 tech/market-cap companies, providing live updates on stock prices, daily changes, and historical trends via interactive sparkline charts.
 
-## Recommended IDE Setup
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Vue](https://img.shields.io/badge/Vue.js-3.x-4FC08D?logo=vue.js)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-009688?logo=fastapi)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.x-38B2AC?logo=tailwind-css)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 🏗️ Tech Stack
 
-## Recommended Browser Setup
+### Frontend 🎨 (`/frontend`)
+- **Framework:** [Vue 3](https://vuejs.org/) (Composition API, Script Setup)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Charts:** [ApexCharts](https://apexcharts.com/) (via `vue3-apexcharts`)
+- **Icons:** [Lucide Vue](https://lucide.dev/)
+- **Language:** TypeScript
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### Backend 🐍 (`/backend`)
+- **Framework:** [FastAPI](https://fastapi.tiangolo.com/)
+- **Data Source:** [yfinance](https://pypi.org/project/yfinance/) (Yahoo Finance API)
+- **Data Processing:** Pandas & NumPy
+- **Server:** Uvicorn
+- **Validation:** Pydantic
 
-## Type Support for `.vue` Imports in TS
+## ✨ Features
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **Live Stock Tracking:** Real-time data fetching for top market movers (AAPL, MSFT, GOOGL, AMZN, NVDA, etc.).
+- **Interactive Visuals:** 
+  - Dynamic **Sparkline Charts** showing 10-day price history.
+  - Color-coded indicators for positive (Green) and negative (Red) trends.
+- **Smart UI:**
+  - Auto-fetched company logos via Google Favicons.
+  - Responsive Grid Layout optimized for all device sizes.
+  - Loading skeletons/animations for smoother UX.
+- **Microservice Architecture:** Decoupled frontend and backend for easy scalability.
 
-## Customize configuration
+## 🚀 Getting Started
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### Prerequisites
+- **Node.js** (v20+)
+- **Python** (v3.10+)
 
-## Project Setup
-
-![Backend CI](https://github.com/VadimWart/vue-stock-dashboard/actions/workflows/backend.yml/badge.svg)
-![Frontend CI](https://github.com/VadimWart/vue-stock-dashboard/actions/workflows/frontend.yml/badge.svg)
-
-```sh
-npm install
+### 1. Backend Setup
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
 ```
+*Backend runs on: `http://localhost:8000`*
 
-### Compile and Hot-Reload for Development
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*Frontend runs on: `http://localhost:5173`*
 
-```sh
+### 3. One-Command Dev Start
+The root `package.json` includes a script to run both simultaneously:
+```bash
+npm install # inside root folder
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## 📂 Project Structure
 
-```sh
-npm run build
+```
+vue-stock-dashboard/
+├── backend/                # Python FastAPI Server
+│   ├── main.py            # API Endpoints & Logic
+│   └── requirements.txt    # Python Dependencies
+├── frontend/               # Vue 3 Client Application
+│   ├── src/
+│   │   ├── components/    # Reusable UI (MetricCard, StockChart)
+│   │   ├── views/         # Page Views (HomeView)
+│   │   └── types/         # TypeScript Interfaces
+│   └── package.json        # Frontend Dependencies
+└── package.json            # Root scripts for concurrent execution
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 🔧 Implementation Details
 
-```sh
-npm run lint
-```
+- **Data Flow:** The frontend fetches `GET /api/metrics` on mount.
+- **Backend Logic:** 
+  - `yfinance` performs a bulk download for optimized performance.
+  - Data is processed with Pandas to calculate daily change percentage and absolute value.
+  - Pydantic models ensure type-safe API responses.
+- **Chart Rendering:** `MetricChart.vue` uses `ApexCharts` in sparkline mode with minimized options (no grid, no axes) for a clean look.
